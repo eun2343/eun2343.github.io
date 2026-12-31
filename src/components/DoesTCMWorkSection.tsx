@@ -9,6 +9,19 @@ const studyLinks = [
   "https://pubmed.ncbi.nlm.nih.gov/10702864/",
 ];
 
+const renderWithBoldPhrase = (text: string, boldPhrase: string) => {
+  const phraseIndex = text.indexOf(boldPhrase);
+  if (phraseIndex === -1) return text;
+
+  return (
+    <>
+      {text.slice(0, phraseIndex)}
+      <strong>{boldPhrase}</strong>
+      {text.slice(phraseIndex + boldPhrase.length)}
+    </>
+  );
+};
+
 const DoesTCMWorkSection = () => {
   const { translations } = useLanguage();
   const t = translations.app.DoesTCMWorkSection;
@@ -19,13 +32,37 @@ const DoesTCMWorkSection = () => {
         <h2 className="headingLarge textCenter mb-4">{t.title}</h2>
         <p className={styles.description}>{t.description1}<br />{t.description2}</p>
         <ul className={styles.list}>
-          {t.studies.map((label: string, i: number) => (
-            <li key={i}>
-              <a href={studyLinks[i]} target="_blank" rel="noopener noreferrer">
-                <span className={styles.linkText}>{label}</span>
-              </a>
-            </li>
-          ))}
+          {t.studies.map((label: string, i: number) => {
+            const studyDescription = i === 0
+              ? t.studyDescription
+              : i === 1
+                ? t.eggStudyDescription
+                : i === 2
+                  ? t.spermStudyDescription
+                  : null;
+
+            return (
+              <li key={i} className={studyDescription ? styles.studyItem : undefined}>
+                <a href={studyLinks[i]} target="_blank" rel="noopener noreferrer">
+                  <span className={styles.linkText}>{label}</span>
+                </a>
+                {studyDescription && (
+                  <p className={styles.studyDescription}>
+                    {renderWithBoldPhrase(studyDescription.beforeCitation, studyDescription.boldPhrase)}
+                    <a
+                      className={styles.citationLink}
+                      href={studyLinks[i]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {studyDescription.citation}
+                    </a>
+                    {renderWithBoldPhrase(studyDescription.afterCitation, studyDescription.boldPhrase)}
+                  </p>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </section>

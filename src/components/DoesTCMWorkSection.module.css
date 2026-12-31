@@ -12,7 +12,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 28px;
   align-items: center;
 }
 
@@ -25,7 +25,13 @@
   text-align: center;
 }
 
-.list li a {
+.studyItem {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.list li > a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -33,7 +39,7 @@
   width: min(100%, 760px);
   padding: 4px 0;
   text-decoration: none;
-  color: #BF5700;
+  color: #A6463D;
   font-family: 'Lato', sans-serif;
   font-size: 1.3rem;
   font-weight: 600;
@@ -41,24 +47,12 @@
   transition: color 0.2s ease, text-decoration-thickness 0.2s ease;
 }
 
-.linkText {
-  text-decoration-line: underline;
-  text-decoration-color: var(--color-primary-light);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-}
-
-.list li a::before {
-  content: "\2713";
-  color: #BF5700;
-  margin-right: 10px;
-  font-weight: 700;
-}
-
-.list li a::after {
-  content: "\2197";
-  font-size: 0.95em;
-  opacity: 0.75;
+.list li > a::before {
+  content: "\2611";
+  color: #A6463D;
+  flex-shrink: 0;
+  font-size: 1em;
+  line-height: 1;
 }
 
 .description {
@@ -69,17 +63,43 @@
   margin: -16px 0 28px 0;
 }
 
-.list li a:hover,
-.list li a:focus-visible {
+.studyDescription {
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+  text-align: left;
+  color: var(--color-dark);
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.citationLink {
+  color: var(--color-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.citationLink:hover,
+.citationLink:focus-visible {
+  color: var(--color-dark);
+}
+
+.list li > a:hover,
+.list li > a:focus-visible {
   color: #8C3F00;
 }
 
-.list li a:hover .linkText,
-.list li a:focus-visible .linkText {
+.list li > a:hover .linkText,
+.list li > a:focus-visible .linkText {
   text-decoration-thickness: 3px;
 }
 
-.list li a:focus-visible {
+.list li > a:focus-visible {
   outline: 2px solid var(--color-primary-light);
   outline-offset: 6px;
 }
@@ -89,7 +109,7 @@
     padding-left: 0;
   }
 
-  .list li a {
+  .list li > a {
     font-size: 1.45rem;
   }
 }
