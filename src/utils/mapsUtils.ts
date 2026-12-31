@@ -20,10 +20,10 @@ export const choiTCMLocations: Location[] = [
   },
   {
     name: 'Choi TCM Luzern',
-    address: 'Habsburgerstrasse 16, 6003 Luzern, Switzerland',
+    address: 'Hirschmattstrasse 23, 6003 Luzern, Switzerland',
     coordinates: {
-      lat: 47.0473136,
-      lng: 8.3079459
+      lat: 47.050168,
+      lng: 8.307868
     }
   }
 ];

@@ -173,7 +173,7 @@ export const usePageTitle = () => {
         },
         {
           "@type": "PostalAddress",
-          "streetAddress": "Habsburgerstrasse 16",
+          "streetAddress": "Hirschmattstrasse 23",
           "addressLocality": "Luzern",
           "postalCode": "6003",
           "addressCountry": "CH"

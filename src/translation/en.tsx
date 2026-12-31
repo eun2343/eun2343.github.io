@@ -256,7 +256,7 @@ export const en = {
       locations: {
         luzern: {
           title: "Choi TCM Luzern",
-          address: "Habsburgerstrasse 16, 6003 Luzern",
+          address: "Hirschmattstrasse 23, 6003 Luzern",
           openingHours: [
             "Tuesday: 9:00 - 18:00",
             "Wednesday: 9:00 - 12:00",
